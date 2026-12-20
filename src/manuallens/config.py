@@ -30,6 +30,10 @@ class Settings(BaseSettings):
 
     refusal_threshold: float = 0.0
 
+    # OCR baseline
+    ocr_embed_model: str = "BAAI/bge-small-en-v1.5"
+    tesseract_cmd: str | None = None  # full path if tesseract is not on PATH
+
     # Kept as a raw comma-separated string; use `origins` for the parsed list.
     allowed_origins: str = "http://localhost:3000"
 
@@ -38,7 +42,7 @@ class Settings(BaseSettings):
     def _empty_secret_is_none(cls, value: object) -> object:
         return None if value == "" else value
 
-    @field_validator("gemini_answer_model", "gemini_judge_model", mode="before")
+    @field_validator("gemini_answer_model", "gemini_judge_model", "tesseract_cmd", mode="before")
     @classmethod
     def _empty_model_is_none(cls, value: object) -> object:
         return None if value == "" else value
