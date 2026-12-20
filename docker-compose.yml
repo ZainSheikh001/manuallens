@@ -1,7 +1,7 @@
 # Local development stack. The API service is added in phase 6.
 services:
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.20.4   # pinned for reproducibility
     ports:
       - "6333:6333"   # REST + dashboard at http://localhost:6333/dashboard
       - "6334:6334"   # gRPC

@@ -21,12 +21,13 @@ Multimodal RAG over equipment manuals: page images embedded with ColQwen (late i
 
 ## Current status
 
-- **Phase:** 0 — Setup. Scaffold, config, tests and CI are done; the Qdrant dashboard check is still open (Docker Desktop installing).
+- **Phase:** 0 — Setup **complete** (2026-12-21). Next: Phase 1 — Data.
+- **Docker:** Docker Desktop 4.103 on WSL 2. `docker compose up -d qdrant` runs Qdrant v1.20.4 (pinned); dashboard at http://localhost:6333/dashboard returns 200.
+- **GitHub:** https://github.com/ZainSheikh001/manuallens (public). Commits use `ZainSheikh001 <ZainSheikh001@users.noreply.github.com>` so the owner's email stays private. The credential manager has the sign-in, so `git push` works.
 - **Decisions (owner delegated them to Claude, 2026-12-21):**
   - Category: home appliances, focused on washing machines and air conditioners; prefer service/installation manuals.
   - GPU: the local MX550 (2 GB) is too small, so ColQwen indexing runs on Kaggle.
   - Owner experience: not stated; pitch briefs at beginner-to-intermediate level.
-  - GitHub repo `manuallens`: public; URL still needed from the owner before the first push.
 - **Toolchain (installed via winget):** git 2.56, uv 0.14, Node 26 LTS, Python 3.12.10 (user scope). Set `UV_PYTHON_DOWNLOADS=never` so uv uses that Python. In a new shell, refresh PATH from the registry if the tools aren't found.
 - **Checks:** `uv run ruff check .` is clean; `uv run pytest` passes 6/6.
-- **Next:** start Qdrant with `docker compose up -d qdrant` and open http://localhost:6333/dashboard, then Phase 1 (pick manuals, then `download.py` and `render.py`).
+- **Next:** Phase 1. STOP: propose about 25 official washer/AC service and installation manuals for the owner to approve, then fill `data/manifest.csv` and build `download.py` and `render.py` with tests.
