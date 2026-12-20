@@ -21,9 +21,12 @@ Multimodal RAG over equipment manuals: page images embedded with ColQwen (late i
 
 ## Current status
 
-- **Phase:** 0 — Setup (not started; waiting on owner answers).
-- **Done:** `docs/PRD.md`, `CLAUDE.md`, `docs/learning-log.md` written.
-- **Environment found (2026-12-21):** none of git, Python, uv, Docker, Node are on PATH on this Windows machine. They must be installed before scaffolding can be verified. winget is available. GPU: NVIDIA GeForce MX550, 2 GB VRAM (below the 8 GB bar, so indexing runs on Colab/Kaggle).
-- **Not yet committed:** git is missing, so the first commit waits until it is installed.
-- **Waiting on owner:** (a) equipment category, (b) local GPU?, (c) Python/Docker/React experience, (d) GitHub repo URL, plus tool installation.
-- **Next:** scaffold repository per PRD section 8 once answers arrive.
+- **Phase:** 0 — Setup. Scaffold, config, tests and CI are done; the Qdrant dashboard check is still open (Docker Desktop installing).
+- **Decisions (owner delegated them to Claude, 2026-12-21):**
+  - Category: home appliances, focused on washing machines and air conditioners; prefer service/installation manuals.
+  - GPU: the local MX550 (2 GB) is too small, so ColQwen indexing runs on Kaggle.
+  - Owner experience: not stated; pitch briefs at beginner-to-intermediate level.
+  - GitHub repo `manuallens`: public; URL still needed from the owner before the first push.
+- **Toolchain (installed via winget):** git 2.56, uv 0.14, Node 26 LTS, Python 3.12.10 (user scope). Set `UV_PYTHON_DOWNLOADS=never` so uv uses that Python. In a new shell, refresh PATH from the registry if the tools aren't found.
+- **Checks:** `uv run ruff check .` is clean; `uv run pytest` passes 6/6.
+- **Next:** start Qdrant with `docker compose up -d qdrant` and open http://localhost:6333/dashboard, then Phase 1 (pick manuals, then `download.py` and `render.py`).
