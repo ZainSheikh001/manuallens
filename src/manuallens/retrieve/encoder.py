@@ -50,7 +50,7 @@ class ColQwenEncoder:
         self.model_name = model_name
         self.batch_size = batch_size
         self.model: Any = MultiVectorEncoder(
-            model_name, device=self.device, model_kwargs={"torch_dtype": dtype}
+            model_name, device=self.device, model_kwargs={"dtype": dtype}
         )
         if image_tokens_only:
             self.model[-1].keep_only_token_ids = [self._image_pad_id()]
