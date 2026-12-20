@@ -58,6 +58,16 @@ class Settings(BaseSettings):
         """Where downloaded manual PDFs live (never committed)."""
         return self.data_dir / "pdfs"
 
+    @property
+    def manifest_path(self) -> Path:
+        """The committed list of manuals and their official sources."""
+        return self.data_dir / "manifest.csv"
+
+    @property
+    def pages_jsonl(self) -> Path:
+        """One PageRecord per rendered page (never committed)."""
+        return self.data_dir / "pages.jsonl"
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
