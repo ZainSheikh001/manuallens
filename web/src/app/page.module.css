@@ -1,0 +1,135 @@
+.main {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.header p {
+  opacity: 0.8;
+  max-width: 60ch;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form textarea,
+.form select,
+.form button,
+.file {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #8884;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.file {
+  cursor: pointer;
+}
+
+.file input {
+  display: none;
+}
+
+.form button {
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  min-width: 6rem;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  color: #d1242f;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .result {
+    grid-template-columns: 1fr;
+  }
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  line-height: 1.5;
+}
+
+.refusal {
+  border-left: 3px solid #bf8700;
+  padding-left: 0.75rem;
+}
+
+.cites {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cites button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #1f6feb;
+  color: #1f6feb;
+  background: transparent;
+  cursor: pointer;
+}
+
+.notice {
+  font-size: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: #bf870022;
+}
+
+.meta {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.page img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #8884;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.page figcaption {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
