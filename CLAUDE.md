@@ -30,4 +30,6 @@ Multimodal RAG over equipment manuals: page images embedded with ColQwen (late i
   - Owner experience: not stated; pitch briefs at beginner-to-intermediate level.
 - **Toolchain (installed via winget):** git 2.56, uv 0.14, Node 26 LTS, Python 3.12.10 (user scope). Set `UV_PYTHON_DOWNLOADS=never` so uv uses that Python. In a new shell, refresh PATH from the registry if the tools aren't found.
 - **Checks:** `uv run ruff check .` is clean; `uv run pytest` passes 6/6.
-- **Next:** Phase 1. STOP: propose about 25 official washer/AC service and installation manuals for the owner to approve, then fill `data/manifest.csv` and build `download.py` and `render.py` with tests.
+- **Phase 1 in progress (2026-12-21):** draft `data/manifest.csv` lists 30 official manuals, about 3,160 English pages: 13 Daikin North America service manuals (cdn.daikincloud.io), 13 Fujitsu General Australia service manuals (helpdesk attachment URLs that redirect to signed links) and 4 washer owner's manuals (LG, Whirlpool). Pages were measured with a probe script in the scratchpad. Proposed manifest change: an extra `pages` column (e.g. `1-41`) keeps only the English range of bilingual manuals. Dropped as near-duplicates (8-word shingle Jaccard): Daikin SkyAir SiUS281811E (0.61 vs the EB revision) and DAMA-SM-23-021 (0.67 vs DAMA-SM-23-006).
+- **API notes:** PyMuPDF's `fitz` import is deprecated; use `import pymupdf`.
+- **Waiting on owner:** approval of the manual list and the `pages` column. Then `download.py` and `render.py` with tests.
