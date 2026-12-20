@@ -1,0 +1,65 @@
+"""All runtime settings, read from environment variables (and `.env` if present)."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Typed view of the environment. Secrets are SecretStr so they never print in logs."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    gemini_api_key: SecretStr | None = None
+    gemini_answer_model: str | None = None
+    gemini_judge_model: str | None = None
+
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: SecretStr | None = None
+
+    data_dir: Path = Path("./data")
+    render_dpi: int = Field(default=150, ge=36, le=600)
+
+    refusal_threshold: float = 0.0
+
+    # Kept as a raw comma-separated string; use `origins` for the parsed list.
+    allowed_origins: str = "http://localhost:3000"
+
+    @field_validator("gemini_api_key", "qdrant_api_key", mode="before")
+    @classmethod
+    def _empty_secret_is_none(cls, value: object) -> object:
+        return None if value == "" else value
+
+    @field_validator("gemini_answer_model", "gemini_judge_model", mode="before")
+    @classmethod
+    def _empty_model_is_none(cls, value: object) -> object:
+        return None if value == "" else value
+
+    @property
+    def origins(self) -> list[str]:
+        """Allowed CORS origins as a list, with blanks removed."""
+        return [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
+
+    @property
+    def pages_dir(self) -> Path:
+        """Where rendered page images live (never committed)."""
+        return self.data_dir / "pages"
+
+    @property
+    def pdf_dir(self) -> Path:
+        """Where downloaded manual PDFs live (never committed)."""
+        return self.data_dir / "pdfs"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Process-wide settings, loaded once."""
+    return Settings()
