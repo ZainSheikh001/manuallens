@@ -1,4 +1,4 @@
-"""OCR baseline: page text (text layer, or Tesseract when there is none) -> word chunks ->
+"""OCR baseline: page text (text layer, or Tesseract when there is none) -> token chunks ->
 dense embeddings -> page ranking by each page's best chunk.
 
 Build: uv run python -m manuallens.baseline.ocr_rag build
@@ -10,8 +10,9 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Callable, Iterable, Sequence
+from functools import partial
 from pathlib import Path
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 import numpy as np
 from pydantic import BaseModel
@@ -20,8 +21,11 @@ from manuallens.config import get_settings
 from manuallens.ingest.render import PageRecord, read_pages_jsonl
 from manuallens.retrieve.types import RetrievedPage
 
-# About 500 tokens with 50 overlap: technical English averages ~1.4 BERT tokens per
-# whitespace word, so 350 / 35 words. Measured token lengths are reported at build time.
+# PRD: ~500-token chunks with 50 overlap, counted with the embedder's own tokenizer.
+# (A first build split by words, assuming ~1.4 tokens/word; service-manual text with part
+# numbers runs far denser, and 19% of chunks overflowed the 512-token limit and were cut.)
+CHUNK_TOKENS = 500
+OVERLAP_TOKENS = 50
 CHUNK_WORDS = 350
 OVERLAP_WORDS = 35
 BGE_QUERY_PROMPT = "Represent this sentence for searching relevant passages: "
@@ -84,6 +88,42 @@ def chunk_words(text: str, max_words: int = CHUNK_WORDS, overlap: int = OVERLAP_
     return chunks
 
 
+OffsetFn = Callable[[str], list[tuple[int, int]]]
+
+
+def hf_offsets(tokenizer: Any) -> OffsetFn:
+    """Character span of every token (no special tokens) from a Hugging Face fast tokenizer."""
+
+    def offsets(text: str) -> list[tuple[int, int]]:
+        enc = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
+        return [tuple(o) for o in enc["offset_mapping"]]
+
+    return offsets
+
+
+def chunk_tokens(
+    text: str,
+    offsets: OffsetFn,
+    max_tokens: int = CHUNK_TOKENS,
+    overlap: int = OVERLAP_TOKENS,
+) -> list[str]:
+    """Overlapping windows of at most `max_tokens` tokens, cut from the original text at token
+    boundaries (so no detokenisation artefacts)."""
+    if overlap >= max_tokens:
+        raise ValueError("overlap must be smaller than max_tokens")
+    spans = offsets(text)
+    if not spans:
+        return []
+    step = max_tokens - overlap
+    chunks = []
+    for start in range(0, len(spans), step):
+        window = spans[start : start + max_tokens]
+        chunks.append(text[window[0][0] : window[-1][1]].strip())
+        if start + max_tokens >= len(spans):
+            break
+    return [c for c in chunks if c]
+
+
 def make_tesseract_ocr(tesseract_cmd: str | None = None) -> Callable[[Path], str]:
     import pytesseract
     from PIL import Image
@@ -121,11 +161,12 @@ def build_chunks(
     data_dir: Path,
     ocr: Callable[[Path], str],
     cache_dir: Path,
+    splitter: Callable[[str], list[str]] = chunk_words,
 ) -> list[Chunk]:
     chunks: list[Chunk] = []
     for rec in records:
         text, source = page_text(rec, data_dir, ocr, cache_dir)
-        for piece in chunk_words(text):
+        for piece in splitter(text):
             chunks.append(
                 Chunk(
                     manual_id=rec.manual_id, page_number=rec.page_number, text=piece, source=source
@@ -202,14 +243,15 @@ def main() -> None:
     if args.cmd == "build":
         records = read_pages_jsonl(settings.pages_jsonl)
         ocr = make_tesseract_ocr(settings.tesseract_cmd)
-        chunks = build_chunks(records, data_dir, ocr, data_dir / "ocr")
-        index = OcrBaselineIndex.build(chunks, embedder)
         tok = embedder.model.tokenizer
+        splitter = partial(chunk_tokens, offsets=hf_offsets(tok))
+        chunks = build_chunks(records, data_dir, ocr, data_dir / "ocr", splitter)
+        index = OcrBaselineIndex.build(chunks, embedder)
         lengths = np.array([len(tok(c.text)["input_ids"]) for c in chunks])
         meta = {
             "embed_model": settings.ocr_embed_model,
-            "chunk_words": CHUNK_WORDS,
-            "overlap_words": OVERLAP_WORDS,
+            "chunk_tokens": CHUNK_TOKENS,
+            "overlap_tokens": OVERLAP_TOKENS,
             "pages": len(records),
             "chunks": len(chunks),
             "ocr_chunks": sum(c.source == "ocr" for c in chunks),

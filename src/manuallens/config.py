@@ -30,6 +30,10 @@ class Settings(BaseSettings):
 
     refusal_threshold: float = 0.0
 
+    # Visual retriever (late interaction)
+    visual_model: str = "vidore/colqwen2-v1.0"
+    qdrant_collection: str = "manuallens_pages"
+
     # OCR baseline
     ocr_embed_model: str = "BAAI/bge-small-en-v1.5"
     tesseract_cmd: str | None = None  # full path if tesseract is not on PATH
@@ -71,6 +75,12 @@ class Settings(BaseSettings):
     def pages_jsonl(self) -> Path:
         """One PageRecord per rendered page (never committed)."""
         return self.data_dir / "pages.jsonl"
+
+    @property
+    def embeddings_dir(self) -> Path:
+        """Page and query multivectors for the configured visual model (never committed)."""
+        slug = self.visual_model.replace("/", "__")
+        return self.data_dir / "embeddings" / slug
 
 
 @lru_cache(maxsize=1)

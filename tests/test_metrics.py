@@ -2,6 +2,7 @@ import math
 
 import numpy as np
 import pytest
+
 from eval.metrics import (
     bootstrap_ci,
     ndcg_at_k,

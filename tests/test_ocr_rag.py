@@ -138,3 +138,35 @@ def test_tesseract_reads_a_rendered_page(tmp_path):
     page.get_pixmap(dpi=150).save(tmp_path / "p.png")
     text = make_tesseract_ocr(TESSERACT)(tmp_path / "p.png")
     assert "E24" in text and "DRAIN" in text
+
+
+def _ws_offsets(text):
+    """Whitespace 'tokenizer' with character offsets, standing in for a HF fast tokenizer."""
+    import re
+
+    return [m.span() for m in re.finditer(r"\S+", text)]
+
+
+def test_chunk_tokens_windows_follow_token_offsets():
+    from manuallens.baseline.ocr_rag import chunk_tokens
+
+    text = "  ".join(f"t{i}" for i in range(12))  # irregular spacing is preserved inside chunks
+    chunks = chunk_tokens(text, _ws_offsets, max_tokens=5, overlap=2)
+    assert chunks[0] == "t0  t1  t2  t3  t4"
+    assert [c.split()[0] for c in chunks] == ["t0", "t3", "t6", "t9"]
+    assert all(len(c.split()) <= 5 for c in chunks)
+    assert chunks[-1].split()[-1] == "t11"
+    assert chunk_tokens("", _ws_offsets) == []
+    with pytest.raises(ValueError):
+        chunk_tokens("a", _ws_offsets, max_tokens=3, overlap=3)
+
+
+def test_hf_offsets_with_real_tokenizer_shape():
+    from manuallens.baseline.ocr_rag import hf_offsets
+
+    class Tok:
+        def __call__(self, text, add_special_tokens, return_offsets_mapping):
+            assert add_special_tokens is False and return_offsets_mapping is True
+            return {"offset_mapping": [(0, 2), (2, 5)]}
+
+    assert hf_offsets(Tok())("abcde") == [(0, 2), (2, 5)]

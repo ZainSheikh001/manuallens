@@ -6,13 +6,19 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
+    "fastapi>=0.168.3",
+    "google-genai>=3.12.0",
     "httpx>=0.29.0",
     "numpy>=2.4.6",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "pymupdf>=2.3",
     "pytesseract>=0.3.13",
+    "python-multipart>=0.0.37",
+    "qdrant-client>=1.20.1",
+    "rank-bm25>=0.2.2",
     "sentence-transformers>=6.3.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [dependency-groups]
@@ -36,6 +42,9 @@ src = ["src", "tests", "eval"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "ANN", "SIM", "RUF"]
 ignore = ["ANN401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["manuallens", "eval"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN"]

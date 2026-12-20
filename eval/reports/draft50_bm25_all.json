@@ -1,0 +1,3208 @@
+{
+  "created": "2026-12-21T02:27:56+05:00",
+  "git_commit": "229d0bc-dirty",
+  "config": {
+    "split": "all",
+    "top_k": 10,
+    "gold": "data\\gold\\questions.jsonl",
+    "system": "bm25",
+    "bm25": "rank_bm25.BM25Okapi k1=1.2 b=0.75",
+    "pages": 3162
+  },
+  "results": {
+    "n_scored": 45,
+    "n_unverified": 45,
+    "overall": {
+      "recall@1": [
+        0.24444444444444444,
+        0.13333333333333333,
+        0.37777777777777777
+      ],
+      "recall@5": [
+        0.6666666666666666,
+        0.5333333333333333,
+        0.8
+      ],
+      "recall@10": [
+        0.7333333333333333,
+        0.6,
+        0.8666666666666667
+      ],
+      "ndcg@10": [
+        0.49236211527771634,
+        0.3894852176806655,
+        0.6072768289452422
+      ],
+      "mrr": [
+        0.41370370370370374,
+        0.30995370370370373,
+        0.5249259259259259
+      ]
+    },
+    "by_type": {
+      "diagram": {
+        "n": 8,
+        "recall@5": [
+          0.875,
+          0.625,
+          1.0
+        ],
+        "ndcg@10": [
+          0.5779015779112127,
+          0.36147630360539235,
+          0.7740670081520385
+        ]
+      },
+      "error_code": {
+        "n": 11,
+        "recall@5": [
+          0.5454545454545454,
+          0.2727272727272727,
+          0.8181818181818182
+        ],
+        "ndcg@10": [
+          0.37943059567417786,
+          0.17771403848149797,
+          0.5953487523615405
+        ]
+      },
+      "table": {
+        "n": 13,
+        "recall@5": [
+          0.6153846153846154,
+          0.38461538461538464,
+          0.8461538461538461
+        ],
+        "ndcg@10": [
+          0.47634892809356216,
+          0.26376488246347907,
+          0.6965863282624044
+        ]
+      },
+      "text": {
+        "n": 13,
+        "recall@5": [
+          0.6923076923076923,
+          0.46153846153846156,
+          0.9230769230769231
+        ],
+        "ndcg@10": [
+          0.5512930728134822,
+          0.37156062616999525,
+          0.7316623237801725
+        ]
+      }
+    },
+    "latency_s": {
+      "p50": 0.03193959999998697,
+      "p95": 0.060994840000148536
+    },
+    "per_question": [
+      {
+        "id": "e01",
+        "type": "error_code",
+        "verified": false,
+        "question": "My Daikin FTXS LVJU heat pump shows error E7. What does it mean?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            104
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rsd6412007",
+            6,
+            13.6323
+          ],
+          [
+            "daikin_rsd6412007",
+            7,
+            13.4834
+          ],
+          [
+            "daikin_rsd6412007",
+            9,
+            13.4733
+          ],
+          [
+            "daikin_rsd6412007",
+            8,
+            13.4513
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            104,
+            12.1038
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            1,
+            11.8387
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            2,
+            11.1424
+          ],
+          [
+            "daikin_rxsq_ta",
+            95,
+            11.0061
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            62,
+            10.7319
+          ],
+          [
+            "daikin_rxsq_ta",
+            186,
+            10.3348
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.38685280723454163,
+        "mrr": 0.2
+      },
+      {
+        "id": "e02",
+        "type": "error_code",
+        "verified": false,
+        "question": "What does error code U4 mean on a Daikin FTXS/FDXS LVJU system?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            104
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            104,
+            17.1581
+          ],
+          [
+            "daikin_rxsq_ta",
+            168,
+            14.2824
+          ],
+          [
+            "daikin_rxsq_ta",
+            239,
+            14.2628
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            15,
+            14.2186
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            1,
+            14.1379
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            11,
+            14.1379
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            331,
+            13.9352
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            3,
+            13.8749
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            106,
+            13.4609
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            99,
+            13.3243
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "e03",
+        "type": "error_code",
+        "verified": false,
+        "question": "Daikin FTXM W series: what does error code CC indicate?",
+        "gold": [
+          [
+            "daikin_ftxm_w",
+            101
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxm_w",
+            89,
+            22.6379
+          ],
+          [
+            "daikin_ftxm_w",
+            21,
+            18.426
+          ],
+          [
+            "daikin_multi_mxm_a",
+            94,
+            17.7207
+          ],
+          [
+            "daikin_rxt_a",
+            75,
+            17.7207
+          ],
+          [
+            "daikin_ftxm_w",
+            98,
+            17.028
+          ],
+          [
+            "daikin_ftxm_w",
+            28,
+            16.9153
+          ],
+          [
+            "daikin_ftxm_w",
+            1,
+            16.5662
+          ],
+          [
+            "daikin_rxsq_ta",
+            205,
+            13.2586
+          ],
+          [
+            "daikin_ftxm_w",
+            2,
+            13.2227
+          ],
+          [
+            "daikin_rx_w",
+            122,
+            12.9633
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "e04",
+        "type": "error_code",
+        "verified": false,
+        "question": "What is error F8 on a Daikin FTXM W system?",
+        "gold": [
+          [
+            "daikin_ftxm_w",
+            101
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxm_w",
+            89,
+            19.1606
+          ],
+          [
+            "daikin_ftxm_w",
+            21,
+            13.8017
+          ],
+          [
+            "daikin_ftxm_w",
+            28,
+            12.6352
+          ],
+          [
+            "daikin_ftxm_w",
+            1,
+            12.5194
+          ],
+          [
+            "daikin_ftxm_w",
+            131,
+            10.6593
+          ],
+          [
+            "daikin_rx_w",
+            182,
+            10.6184
+          ],
+          [
+            "daikin_rxt_a",
+            105,
+            10.6184
+          ],
+          [
+            "daikin_multi_mxm_a",
+            134,
+            10.3606
+          ],
+          [
+            "daikin_rxt_a",
+            80,
+            9.9316
+          ],
+          [
+            "daikin_ftxm_w",
+            2,
+            9.8172
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "e05",
+        "type": "error_code",
+        "verified": false,
+        "question": "On a Daikin SkyAir RZQ system the indoor unit reports A3. What is the fault?",
+        "gold": [
+          [
+            "daikin_skyair_rzq_tb",
+            252
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rx_w",
+            131,
+            13.2589
+          ],
+          [
+            "daikin_rx_w",
+            146,
+            12.6353
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            1,
+            12.2096
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            122,
+            11.9465
+          ],
+          [
+            "daikin_rxsq_ta",
+            87,
+            11.6427
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            174,
+            11.6171
+          ],
+          [
+            "daikin_rxsq_ta",
+            245,
+            11.2513
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            337,
+            11.205
+          ],
+          [
+            "daikin_multi_mxm_a",
+            140,
+            11.0593
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            258,
+            10.9262
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "e06",
+        "type": "error_code",
+        "verified": false,
+        "question": "Daikin FTXR indoor unit with an RX W outdoor unit shows C7. What does that mean?",
+        "gold": [
+          [
+            "daikin_rx_w",
+            131
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rx_w",
+            139,
+            16.0344
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            126,
+            15.0864
+          ],
+          [
+            "daikin_rx_w",
+            131,
+            14.5881
+          ],
+          [
+            "daikin_rx_w",
+            132,
+            13.9991
+          ],
+          [
+            "daikin_rx_w",
+            1,
+            13.6964
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            125,
+            13.4576
+          ],
+          [
+            "daikin_rxsq_ta",
+            158,
+            13.1416
+          ],
+          [
+            "daikin_rxsq_ta",
+            203,
+            13.0686
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            295,
+            13.0201
+          ],
+          [
+            "daikin_rx_w",
+            142,
+            13.0109
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "e07",
+        "type": "error_code",
+        "verified": false,
+        "question": "My LG WM8900HBA washer shows OE. What is wrong and what should I check?",
+        "gold": [
+          [
+            "lg_wm8900hba",
+            43
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8900hba",
+            39,
+            14.3419
+          ],
+          [
+            "lg_wm8900hba",
+            32,
+            12.6791
+          ],
+          [
+            "lg_wm8000",
+            1,
+            12.4652
+          ],
+          [
+            "lg_wm8900hba",
+            43,
+            12.2524
+          ],
+          [
+            "lg_wm8900hba",
+            2,
+            11.9858
+          ],
+          [
+            "lg_wm8900hba",
+            50,
+            11.8497
+          ],
+          [
+            "lg_wm8900hba",
+            12,
+            11.5417
+          ],
+          [
+            "lg_wm2077cw",
+            11,
+            11.3679
+          ],
+          [
+            "lg_wm8900hba",
+            4,
+            11.3339
+          ],
+          [
+            "lg_wm8000",
+            10,
+            11.0576
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.43067655807339306,
+        "mrr": 0.25
+      },
+      {
+        "id": "e08",
+        "type": "error_code",
+        "verified": false,
+        "question": "What does LE mean on an LG WM8900HBA and what should I try first?",
+        "gold": [
+          [
+            "lg_wm8900hba",
+            43
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8900hba",
+            55,
+            14.6537
+          ],
+          [
+            "lg_wm8900hba",
+            56,
+            14.366
+          ],
+          [
+            "lg_wm8900hba",
+            51,
+            12.8118
+          ],
+          [
+            "lg_wm8900hba",
+            52,
+            11.4719
+          ],
+          [
+            "lg_wm8900hba",
+            33,
+            10.9043
+          ],
+          [
+            "lg_wm8900hba",
+            43,
+            9.955
+          ],
+          [
+            "daikin_rs6200006",
+            92,
+            9.1759
+          ],
+          [
+            "fujitsu_art54luak",
+            10,
+            9.1704
+          ],
+          [
+            "daikin_rs6200006",
+            93,
+            9.1504
+          ],
+          [
+            "fujitsu_asta30lfc",
+            12,
+            9.1047
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      },
+      {
+        "id": "e09",
+        "type": "error_code",
+        "verified": false,
+        "question": "On the Fujitsu AUT30RLDW outdoor unit (AO_25RNAL series), LED 1 blinks 5 times and LED 2 stays on. What error is that?",
+        "gold": [
+          [
+            "fujitsu_aut30rldw",
+            20
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_aut30rldw",
+            20,
+            44.2027
+          ],
+          [
+            "daikin_multi_mxm_a",
+            93,
+            33.7546
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            99,
+            32.0743
+          ],
+          [
+            "fujitsu_aut30rldw",
+            58,
+            31.4852
+          ],
+          [
+            "daikin_rx_w",
+            119,
+            30.8602
+          ],
+          [
+            "fujitsu_auta45lclu",
+            19,
+            30.8147
+          ],
+          [
+            "daikin_rx_w",
+            120,
+            30.6967
+          ],
+          [
+            "daikin_multi_mxm_a",
+            166,
+            30.3772
+          ],
+          [
+            "daikin_ftkb_axvju",
+            41,
+            29.5117
+          ],
+          [
+            "fujitsu_abt54rba3w",
+            9,
+            28.6359
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "e10",
+        "type": "error_code",
+        "verified": false,
+        "question": "Fujitsu AUTA45LCLU indoor display: the OPERATION lamp flashes 5 times and the TIMER lamp 6 times. What is the error?",
+        "gold": [
+          [
+            "fujitsu_auta45lclu",
+            18
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_abt54rba3w",
+            9,
+            46.6256
+          ],
+          [
+            "fujitsu_abt54rba3w",
+            10,
+            38.5245
+          ],
+          [
+            "fujitsu_auta45lclu",
+            18,
+            37.1344
+          ],
+          [
+            "daikin_rx_w",
+            106,
+            28.9939
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            128,
+            27.977
+          ],
+          [
+            "fujitsu_abt24lbbj",
+            12,
+            27.8644
+          ],
+          [
+            "daikin_ftkb_axvju",
+            41,
+            27.268
+          ],
+          [
+            "fujitsu_ast24ubbj",
+            10,
+            26.3095
+          ],
+          [
+            "daikin_rx_w",
+            126,
+            25.1632
+          ],
+          [
+            "fujitsu_astg14luca",
+            11,
+            24.107
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "e11",
+        "type": "error_code",
+        "verified": false,
+        "question": "Fujitsu ASTG12CMCA: OPERATION lamp blinks 4 times and TIMER lamp once. What does it indicate?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            12
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxm_w",
+            61,
+            26.149
+          ],
+          [
+            "fujitsu_abt54rba3w",
+            10,
+            25.8996
+          ],
+          [
+            "fujitsu_abt54rba3w",
+            9,
+            25.4076
+          ],
+          [
+            "daikin_rx_w",
+            63,
+            24.9144
+          ],
+          [
+            "fujitsu_auta45lclu",
+            18,
+            24.8357
+          ],
+          [
+            "daikin_rx_w",
+            62,
+            24.5215
+          ],
+          [
+            "daikin_rx_w",
+            61,
+            24.3903
+          ],
+          [
+            "daikin_ftxm_w",
+            58,
+            23.3203
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            79,
+            23.0275
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            95,
+            23.0275
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "t01",
+        "type": "table",
+        "verified": false,
+        "question": "What is the nominal resistance of the thermistors in a Daikin FTXS LVJU at 25 \u00b0C?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            152
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_multi_mxm_a",
+            150,
+            14.7279
+          ],
+          [
+            "daikin_ftkb_axvju",
+            75,
+            13.3398
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            152,
+            13.2888
+          ],
+          [
+            "daikin_rx_w",
+            154,
+            10.8954
+          ],
+          [
+            "daikin_ftkb_axvju",
+            24,
+            9.9684
+          ],
+          [
+            "daikin_rsd6412007",
+            4,
+            9.8844
+          ],
+          [
+            "daikin_ftkb_axvju",
+            61,
+            9.7663
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            145,
+            9.7616
+          ],
+          [
+            "daikin_rs6300014",
+            21,
+            9.759
+          ],
+          [
+            "daikin_rxt_a",
+            121,
+            9.719
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "t02",
+        "type": "table",
+        "verified": false,
+        "question": "What resistance should a Daikin FTXS LVJU thermistor read at 0 \u00b0C (32 \u00b0F)?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            152
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rxt_a",
+            121,
+            16.7854
+          ],
+          [
+            "daikin_ftxm_w",
+            146,
+            16.6344
+          ],
+          [
+            "daikin_rx_w",
+            196,
+            16.5546
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            152,
+            16.4955
+          ],
+          [
+            "daikin_multi_mxm_a",
+            150,
+            16.4841
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            42,
+            16.3234
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            95,
+            15.2439
+          ],
+          [
+            "daikin_ftkb_axvju",
+            75,
+            15.0745
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            45,
+            14.242
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            44,
+            13.9541
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.43067655807339306,
+        "mrr": 0.25
+      },
+      {
+        "id": "t03",
+        "type": "table",
+        "verified": false,
+        "question": "In the Daikin RXSQ TA service manual, what is the Type B thermistor resistance at 50 \u00b0C?",
+        "gold": [
+          [
+            "daikin_rxsq_ta",
+            280
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftk_ftx_b",
+            95,
+            18.761
+          ],
+          [
+            "daikin_rx_w",
+            196,
+            17.6614
+          ],
+          [
+            "daikin_rxsq_ta",
+            279,
+            17.4733
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            354,
+            16.8623
+          ],
+          [
+            "daikin_rxt_a",
+            121,
+            16.2285
+          ],
+          [
+            "daikin_multi_mxm_a",
+            150,
+            15.9269
+          ],
+          [
+            "daikin_ftxm_w",
+            146,
+            15.5703
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            152,
+            15.4336
+          ],
+          [
+            "daikin_rx_w",
+            102,
+            14.7189
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            414,
+            13.3887
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "t04",
+        "type": "table",
+        "verified": false,
+        "question": "What are the maximum interunit piping length and height difference for the Daikin FTXS12LVJU / RXS12LVJU?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            16
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            2,
+            20.7638
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            16,
+            18.6149
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            93,
+            17.6023
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            94,
+            17.4274
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            95,
+            17.4178
+          ],
+          [
+            "daikin_rza_design",
+            18,
+            17.3129
+          ],
+          [
+            "daikin_rza_design",
+            17,
+            17.2939
+          ],
+          [
+            "daikin_rza_design",
+            19,
+            17.2845
+          ],
+          [
+            "daikin_ftkb_axvju",
+            18,
+            16.1857
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            57,
+            15.4683
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "t05",
+        "type": "table",
+        "verified": false,
+        "question": "How much additional refrigerant does a Daikin FTXS09LVJU need per foot of pipe beyond the chargeless length, and what is that length?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            16
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rs6200006",
+            116,
+            19.0816
+          ],
+          [
+            "whirlpool_w11254174",
+            6,
+            18.7988
+          ],
+          [
+            "fujitsu_art54luak",
+            2,
+            17.6963
+          ],
+          [
+            "daikin_rza_design",
+            107,
+            17.6506
+          ],
+          [
+            "daikin_rsd6412007",
+            37,
+            16.6708
+          ],
+          [
+            "daikin_ftkb_axvju",
+            18,
+            16.4
+          ],
+          [
+            "whirlpool_w11254174",
+            4,
+            15.214
+          ],
+          [
+            "daikin_rsd6412007",
+            70,
+            15.182
+          ],
+          [
+            "fujitsu_auta45lclu",
+            20,
+            14.336
+          ],
+          [
+            "fujitsu_art90tuaj",
+            2,
+            14.1451
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "t06",
+        "type": "table",
+        "verified": false,
+        "question": "What is the rated cooling power consumption of the Daikin FTXS09LVJU / RXS09LVJU?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            16
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            2,
+            22.6849
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            16,
+            18.7015
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            21,
+            14.0569
+          ],
+          [
+            "daikin_rxsq_ta",
+            137,
+            12.6376
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            222,
+            11.748
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            24,
+            11.4373
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            25,
+            11.4373
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            20,
+            11.3974
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            23,
+            11.3974
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            22,
+            11.3842
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "t07",
+        "type": "table",
+        "verified": false,
+        "question": "What refrigerant does the Fujitsu AOTG12CMCA use and how much is precharged?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            2
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            2,
+            12.6193
+          ],
+          [
+            "fujitsu_astg12cmca",
+            1,
+            11.7064
+          ],
+          [
+            "lg_wm8900hba",
+            22,
+            8.8188
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            232,
+            8.4593
+          ],
+          [
+            "daikin_rs6300014",
+            34,
+            8.2476
+          ],
+          [
+            "lg_wm8000",
+            21,
+            8.2215
+          ],
+          [
+            "lg_wm8900hba",
+            20,
+            8.1921
+          ],
+          [
+            "whirlpool_w11254174",
+            23,
+            8.1598
+          ],
+          [
+            "whirlpool_w11254174",
+            22,
+            8.105
+          ],
+          [
+            "fujitsu_asta30lfc",
+            2,
+            8.0798
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "t08",
+        "type": "table",
+        "verified": false,
+        "question": "What are the maximum piping length and maximum piping height for the Fujitsu ASTG12CMCA / AOTG12CMCA?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            2
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            2,
+            30.2324
+          ],
+          [
+            "fujitsu_astg30cmta",
+            3,
+            19.3619
+          ],
+          [
+            "fujitsu_astg30cmta",
+            2,
+            19.2367
+          ],
+          [
+            "fujitsu_astg12cmca",
+            1,
+            19.1046
+          ],
+          [
+            "daikin_ftkb_axvju",
+            18,
+            17.225
+          ],
+          [
+            "daikin_rxsq_ta",
+            140,
+            15.9633
+          ],
+          [
+            "fujitsu_astg14luca",
+            2,
+            15.9094
+          ],
+          [
+            "fujitsu_artc90latu",
+            2,
+            15.022
+          ],
+          [
+            "daikin_rsd6412007",
+            39,
+            14.5642
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            93,
+            14.5597
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "t09",
+        "type": "table",
+        "verified": false,
+        "question": "What is the outdoor unit noise level of the Fujitsu AOTG12CMCA?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            2
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            2,
+            13.4114
+          ],
+          [
+            "fujitsu_astg12cmca",
+            1,
+            13.1819
+          ],
+          [
+            "daikin_rxsq_ta",
+            136,
+            12.9041
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            220,
+            12.6482
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            77,
+            11.8539
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            93,
+            11.8419
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            214,
+            11.3025
+          ],
+          [
+            "daikin_rxsq_ta",
+            128,
+            11.258
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            222,
+            10.9567
+          ],
+          [
+            "fujitsu_astg12cmca",
+            10,
+            10.3596
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "t10",
+        "type": "table",
+        "verified": false,
+        "question": "On the LG WM2077CW, what are the default wash/rinse temperature and spin speed for the Wool/Silk cycle?",
+        "gold": [
+          [
+            "lg_wm2077cw",
+            13
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8900hba",
+            26,
+            45.0326
+          ],
+          [
+            "lg_wm8900hba",
+            27,
+            44.7089
+          ],
+          [
+            "lg_wm8900hba",
+            29,
+            41.6171
+          ],
+          [
+            "lg_wm8000",
+            24,
+            40.7996
+          ],
+          [
+            "lg_wm8900hba",
+            25,
+            40.5456
+          ],
+          [
+            "lg_wm2077cw",
+            15,
+            40.3276
+          ],
+          [
+            "lg_wm8000",
+            25,
+            39.8354
+          ],
+          [
+            "lg_wm8000",
+            2,
+            34.7318
+          ],
+          [
+            "lg_wm8000",
+            23,
+            33.8504
+          ],
+          [
+            "lg_wm8000",
+            26,
+            31.8564
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "t11",
+        "type": "table",
+        "verified": false,
+        "question": "Which cycles on the LG WM2077CW allow the Stain Cycle option?",
+        "gold": [
+          [
+            "lg_wm2077cw",
+            13
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm2077cw",
+            16,
+            25.0183
+          ],
+          [
+            "lg_wm8000",
+            7,
+            23.7056
+          ],
+          [
+            "lg_wm8000",
+            27,
+            21.1817
+          ],
+          [
+            "lg_wm8900hba",
+            30,
+            20.074
+          ],
+          [
+            "lg_wm8900hba",
+            29,
+            19.9407
+          ],
+          [
+            "lg_wm8900hba",
+            32,
+            18.981
+          ],
+          [
+            "lg_wm8900hba",
+            33,
+            18.9513
+          ],
+          [
+            "lg_wm8900hba",
+            27,
+            18.7226
+          ],
+          [
+            "lg_wm2077cw",
+            1,
+            18.2861
+          ],
+          [
+            "lg_wm8000",
+            35,
+            16.1733
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "t12",
+        "type": "table",
+        "verified": false,
+        "question": "What are the default temperature and spin speed of Speed Wash on the LG WM2077CW?",
+        "gold": [
+          [
+            "lg_wm2077cw",
+            13
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8900hba",
+            27,
+            35.0252
+          ],
+          [
+            "lg_wm8900hba",
+            26,
+            31.1699
+          ],
+          [
+            "lg_wm8000",
+            25,
+            28.5179
+          ],
+          [
+            "lg_wm8900hba",
+            25,
+            26.8768
+          ],
+          [
+            "lg_wm8000",
+            23,
+            24.2443
+          ],
+          [
+            "lg_wm8900hba",
+            29,
+            24.1727
+          ],
+          [
+            "lg_wm2077cw",
+            15,
+            22.1411
+          ],
+          [
+            "lg_wm8000",
+            9,
+            21.0624
+          ],
+          [
+            "lg_wm2077cw",
+            4,
+            20.25
+          ],
+          [
+            "whirlpool_w11254174",
+            17,
+            19.9764
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "t13",
+        "type": "table",
+        "verified": false,
+        "question": "What compressor command frequency does forced cooling use on a 09/12 class Daikin FTXS LVJU?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            394
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            394,
+            34.5996
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            40,
+            25.0525
+          ],
+          [
+            "daikin_ftkb_axvju",
+            82,
+            24.7932
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            55,
+            24.4213
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            47,
+            23.3021
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            114,
+            22.8589
+          ],
+          [
+            "daikin_rxt_a",
+            48,
+            22.0226
+          ],
+          [
+            "daikin_rx_w",
+            91,
+            21.3418
+          ],
+          [
+            "daikin_ftxm_w",
+            109,
+            21.1679
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            53,
+            21.1235
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "d01",
+        "type": "diagram",
+        "verified": false,
+        "question": "On the Fujitsu AOTG12CMCA outdoor PCB circuit diagram, which connector does the expansion valve coil plug into?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            10
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            1,
+            18.8057
+          ],
+          [
+            "daikin_multi_mxm_a",
+            33,
+            18.6561
+          ],
+          [
+            "daikin_multi_mxm_a",
+            35,
+            17.4463
+          ],
+          [
+            "fujitsu_astg12cmca",
+            10,
+            16.9658
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            35,
+            16.482
+          ],
+          [
+            "daikin_rxt_a",
+            26,
+            16.2752
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            33,
+            16.2389
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            118,
+            16.1768
+          ],
+          [
+            "daikin_rx_w",
+            42,
+            16.1764
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            31,
+            16.1625
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.43067655807339306,
+        "mrr": 0.25
+      },
+      {
+        "id": "d02",
+        "type": "diagram",
+        "verified": false,
+        "question": "What is the rating of the reactor in the Fujitsu AOTG12CMCA outdoor unit circuit?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            10
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            1,
+            16.2202
+          ],
+          [
+            "fujitsu_astg12cmca",
+            10,
+            15.408
+          ],
+          [
+            "daikin_multi_mxm_a",
+            136,
+            11.8815
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            137,
+            11.7781
+          ],
+          [
+            "daikin_ftkb_axvju",
+            56,
+            11.2201
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            291,
+            10.9619
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            31,
+            10.6877
+          ],
+          [
+            "daikin_rx_w",
+            34,
+            10.5601
+          ],
+          [
+            "daikin_rs6300014",
+            22,
+            9.9694
+          ],
+          [
+            "daikin_rx_w",
+            40,
+            9.8868
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "d03",
+        "type": "diagram",
+        "verified": false,
+        "question": "What is the main PCB part number for the Fujitsu AOTG12CMCA outdoor unit?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            10
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            1,
+            14.7864
+          ],
+          [
+            "fujitsu_astg12cmca",
+            10,
+            12.8416
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            337,
+            11.5213
+          ],
+          [
+            "daikin_rxsq_ta",
+            245,
+            11.1582
+          ],
+          [
+            "fujitsu_astg12cmca",
+            20,
+            10.8246
+          ],
+          [
+            "fujitsu_astg30cmta",
+            21,
+            10.6883
+          ],
+          [
+            "fujitsu_astg12cmca",
+            16,
+            10.4624
+          ],
+          [
+            "fujitsu_artg36lhtb",
+            19,
+            10.3822
+          ],
+          [
+            "fujitsu_astg12cmca",
+            14,
+            10.348
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            336,
+            10.2129
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "d04",
+        "type": "diagram",
+        "verified": false,
+        "question": "On the Fujitsu AOTG outdoor main PCB, which connector do the pipe and discharge temperature thermistors connect to?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            10
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftk_ftx_b",
+            75,
+            19.0548
+          ],
+          [
+            "daikin_ftkb_axvju",
+            17,
+            18.5726
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            77,
+            18.3382
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            86,
+            17.8841
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            118,
+            17.6075
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            119,
+            17.5418
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            33,
+            16.9463
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            31,
+            16.8572
+          ],
+          [
+            "daikin_rxt_a",
+            114,
+            16.8483
+          ],
+          [
+            "daikin_rx_w",
+            189,
+            16.8483
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "d05",
+        "type": "diagram",
+        "verified": false,
+        "question": "According to the Fujitsu ASTG12CMCA refrigerant system diagram, what are the liquid and gas pipe diameters?",
+        "gold": [
+          [
+            "fujitsu_astg12cmca",
+            4
+          ]
+        ],
+        "retrieved": [
+          [
+            "fujitsu_astg12cmca",
+            1,
+            17.9066
+          ],
+          [
+            "daikin_multi_mxm_a",
+            54,
+            17.5576
+          ],
+          [
+            "fujitsu_astg12cmca",
+            4,
+            15.6394
+          ],
+          [
+            "fujitsu_astg14luca",
+            4,
+            15.4214
+          ],
+          [
+            "fujitsu_asta30lfc",
+            4,
+            15.1555
+          ],
+          [
+            "daikin_rxsq_ta",
+            29,
+            13.6008
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            264,
+            13.5675
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            223,
+            13.5497
+          ],
+          [
+            "daikin_rxsq_ta",
+            27,
+            13.2014
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            103,
+            13.1608
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "d06",
+        "type": "diagram",
+        "verified": false,
+        "question": "What is the rating of fuse FU3 on the filter PCB of the Daikin RXS09/12LVJU outdoor unit?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            31
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            31,
+            30.8979
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            290,
+            27.8373
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            285,
+            27.0269
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            286,
+            26.7639
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            288,
+            25.7517
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            271,
+            24.1656
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            287,
+            23.662
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            284,
+            22.7691
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            14,
+            22.7391
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            289,
+            22.5158
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "d07",
+        "type": "diagram",
+        "verified": false,
+        "question": "On the Daikin FTXS09/12LVJU indoor control PCB, which connector is for the DC fan motor, and what is fuse FU1 rated at?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            23
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            23,
+            32.8328
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            185,
+            26.623
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            177,
+            25.371
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            188,
+            24.4554
+          ],
+          [
+            "daikin_rxt_a",
+            24,
+            23.124
+          ],
+          [
+            "daikin_multi_mxm_a",
+            30,
+            23.124
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            184,
+            22.8301
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            182,
+            22.7806
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            183,
+            22.4499
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            194,
+            22.3503
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "d08",
+        "type": "diagram",
+        "verified": false,
+        "question": "Which connector on the Daikin RXS09/12LVJU outdoor main PCB is for the four-way valve coil?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            31
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            288,
+            38.0661
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            295,
+            37.7954
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            296,
+            37.2914
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            31,
+            36.3129
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            280,
+            31.9783
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            298,
+            30.3113
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            130,
+            27.8587
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            281,
+            27.4277
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            155,
+            27.3663
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            297,
+            26.0505
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.43067655807339306,
+        "mrr": 0.25
+      },
+      {
+        "id": "x01",
+        "type": "text",
+        "verified": false,
+        "question": "How do I pump down a Daikin FTXS LVJU system before relocating it?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            393
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxm_w",
+            160,
+            14.6847
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            105,
+            14.6847
+          ],
+          [
+            "daikin_rx_w",
+            211,
+            14.5122
+          ],
+          [
+            "daikin_rxt_a",
+            134,
+            14.5122
+          ],
+          [
+            "daikin_rsd6412007",
+            8,
+            14.4545
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            393,
+            14.1806
+          ],
+          [
+            "daikin_multi_mxm_a",
+            164,
+            12.9905
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            9,
+            12.7494
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            11,
+            11.8981
+          ],
+          [
+            "daikin_rxsq_ta",
+            11,
+            11.8206
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      },
+      {
+        "id": "x02",
+        "type": "text",
+        "verified": false,
+        "question": "How long does forced cooling run before it ends automatically on a Daikin FTXS LVJU?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            394
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            394,
+            23.0595
+          ],
+          [
+            "daikin_ftkb_axvju",
+            82,
+            17.4431
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            50,
+            16.1662
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            76,
+            15.8676
+          ],
+          [
+            "daikin_ftxm_w",
+            70,
+            13.7416
+          ],
+          [
+            "daikin_rx_w",
+            65,
+            13.7226
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            36,
+            13.5351
+          ],
+          [
+            "daikin_ftxm_w",
+            161,
+            12.8612
+          ],
+          [
+            "daikin_rx_w",
+            212,
+            12.8188
+          ],
+          [
+            "daikin_rx_w",
+            213,
+            12.5191
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "x03",
+        "type": "text",
+        "verified": false,
+        "question": "What minimum insulation resistance does Daikin require after a repair on the FTXS series?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            10
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rx_w",
+            12,
+            18.6015
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            12,
+            18.6015
+          ],
+          [
+            "daikin_multi_mxm_a",
+            13,
+            18.1848
+          ],
+          [
+            "daikin_rxt_a",
+            13,
+            18.1848
+          ],
+          [
+            "daikin_rxsq_ta",
+            12,
+            16.896
+          ],
+          [
+            "daikin_rs6300014",
+            1,
+            16.7929
+          ],
+          [
+            "daikin_ftkb_axvju",
+            8,
+            16.2659
+          ],
+          [
+            "daikin_ftk_ftx_b",
+            13,
+            15.9117
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            3,
+            15.3425
+          ],
+          [
+            "daikin_ftxm_w",
+            14,
+            15.3071
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "x04",
+        "type": "text",
+        "verified": false,
+        "question": "What cooling temperature setting does Daikin recommend for FDXS units?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            90
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_ftxs_fdxs_l",
+            398,
+            12.0542
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            87,
+            12.0363
+          ],
+          [
+            "daikin_rsd6412007",
+            6,
+            11.3998
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            92,
+            11.3028
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            91,
+            11.2628
+          ],
+          [
+            "daikin_rsd6412007",
+            14,
+            10.9733
+          ],
+          [
+            "daikin_rsd6412007",
+            23,
+            10.8902
+          ],
+          [
+            "daikin_rsd6412007",
+            15,
+            10.8724
+          ],
+          [
+            "daikin_rsd6412007",
+            22,
+            10.8085
+          ],
+          [
+            "daikin_rsd6412007",
+            20,
+            10.7544
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "x05",
+        "type": "text",
+        "verified": false,
+        "question": "How do I remove the drain pump filter on an LG WM8900HBA?",
+        "gold": [
+          [
+            "lg_wm8900hba",
+            39
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8900hba",
+            7,
+            16.8901
+          ],
+          [
+            "lg_wm8900hba",
+            39,
+            16.4218
+          ],
+          [
+            "lg_wm8000",
+            35,
+            16.0154
+          ],
+          [
+            "lg_wm8000",
+            33,
+            15.8965
+          ],
+          [
+            "lg_wm8000",
+            8,
+            15.7896
+          ],
+          [
+            "lg_wm2077cw",
+            17,
+            15.0339
+          ],
+          [
+            "lg_wm8000",
+            36,
+            14.4292
+          ],
+          [
+            "lg_wm8000",
+            32,
+            12.1316
+          ],
+          [
+            "lg_wm8000",
+            39,
+            10.8645
+          ],
+          [
+            "daikin_rx_w",
+            146,
+            10.3234
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "x06",
+        "type": "text",
+        "verified": false,
+        "question": "What water supply pressure does the LG WM8900HBA need?",
+        "gold": [
+          [
+            "lg_wm8900hba",
+            12
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8000",
+            35,
+            15.309
+          ],
+          [
+            "lg_wm8900hba",
+            51,
+            13.6638
+          ],
+          [
+            "lg_wm8000",
+            14,
+            13.4774
+          ],
+          [
+            "lg_wm8900hba",
+            12,
+            12.8514
+          ],
+          [
+            "lg_wm8000",
+            40,
+            12.6137
+          ],
+          [
+            "lg_wm8000",
+            39,
+            12.1925
+          ],
+          [
+            "lg_wm8000",
+            32,
+            11.6956
+          ],
+          [
+            "lg_wm8900hba",
+            56,
+            11.313
+          ],
+          [
+            "lg_wm8900hba",
+            46,
+            11.2939
+          ],
+          [
+            "lg_wm8900hba",
+            52,
+            11.1557
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.43067655807339306,
+        "mrr": 0.25
+      },
+      {
+        "id": "x07",
+        "type": "text",
+        "verified": false,
+        "question": "How high can the end of the drain hose be above the bottom of an LG WM8900HBA?",
+        "gold": [
+          [
+            "lg_wm8900hba",
+            13
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8900hba",
+            13,
+            26.8578
+          ],
+          [
+            "whirlpool_w11254174",
+            10,
+            25.2512
+          ],
+          [
+            "lg_wm8000",
+            15,
+            22.9493
+          ],
+          [
+            "whirlpool_w11254174",
+            7,
+            21.7885
+          ],
+          [
+            "lg_wm8900hba",
+            47,
+            21.605
+          ],
+          [
+            "lg_wm8000",
+            35,
+            21.5578
+          ],
+          [
+            "lg_wm8900hba",
+            43,
+            20.7487
+          ],
+          [
+            "lg_wm2077cw",
+            8,
+            20.5264
+          ],
+          [
+            "whirlpool_w11254174",
+            3,
+            19.7191
+          ],
+          [
+            "lg_wm8900hba",
+            14,
+            17.8308
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "x08",
+        "type": "text",
+        "verified": false,
+        "question": "Child Lock is still on after the cycle ended on my LG WM8000. How do I turn it off?",
+        "gold": [
+          [
+            "lg_wm8000",
+            28
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm8000",
+            28,
+            27.6482
+          ],
+          [
+            "lg_wm8900hba",
+            30,
+            22.7394
+          ],
+          [
+            "lg_wm2077cw",
+            16,
+            21.2085
+          ],
+          [
+            "whirlpool_w11254174",
+            13,
+            20.9839
+          ],
+          [
+            "lg_wm8000",
+            7,
+            19.0885
+          ],
+          [
+            "lg_wm8900hba",
+            43,
+            18.1052
+          ],
+          [
+            "daikin_rxsq_ta",
+            87,
+            16.0282
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            174,
+            15.9991
+          ],
+          [
+            "daikin_rx_w",
+            77,
+            15.7
+          ],
+          [
+            "lg_wm8000",
+            2,
+            14.8384
+          ]
+        ],
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "x09",
+        "type": "text",
+        "verified": false,
+        "question": "How do I turn on SPINSENSE on an LG WM2077CW?",
+        "gold": [
+          [
+            "lg_wm2077cw",
+            16
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm2077cw",
+            1,
+            18.2861
+          ],
+          [
+            "lg_wm2077cw",
+            16,
+            14.3649
+          ],
+          [
+            "lg_wm8900hba",
+            35,
+            10.4696
+          ],
+          [
+            "lg_wm8900hba",
+            32,
+            9.6316
+          ],
+          [
+            "lg_wm8000",
+            35,
+            9.4249
+          ],
+          [
+            "lg_wm8900hba",
+            55,
+            9.0223
+          ],
+          [
+            "lg_wm8900hba",
+            52,
+            8.7782
+          ],
+          [
+            "lg_wm8900hba",
+            60,
+            8.7293
+          ],
+          [
+            "lg_wm8900hba",
+            56,
+            8.7281
+          ],
+          [
+            "lg_wm8900hba",
+            51,
+            8.4543
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "x10",
+        "type": "text",
+        "verified": false,
+        "question": "How much time does the Prewash option add on an LG WM2077CW?",
+        "gold": [
+          [
+            "lg_wm2077cw",
+            16
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm2077cw",
+            11,
+            31.3653
+          ],
+          [
+            "lg_wm8900hba",
+            33,
+            18.468
+          ],
+          [
+            "lg_wm2077cw",
+            1,
+            18.2861
+          ],
+          [
+            "lg_wm8900hba",
+            30,
+            18.1462
+          ],
+          [
+            "lg_wm8000",
+            21,
+            18.0599
+          ],
+          [
+            "lg_wm2077cw",
+            16,
+            17.5689
+          ],
+          [
+            "lg_wm8900hba",
+            27,
+            15.8793
+          ],
+          [
+            "lg_wm8900hba",
+            21,
+            14.8411
+          ],
+          [
+            "lg_wm2077cw",
+            19,
+            14.6848
+          ],
+          [
+            "lg_wm8900hba",
+            20,
+            13.3992
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      },
+      {
+        "id": "x11",
+        "type": "text",
+        "verified": false,
+        "question": "How do I level a Whirlpool W11254174 top-load washer? Which feet are adjustable?",
+        "gold": [
+          [
+            "whirlpool_w11254174",
+            9
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm2077cw",
+            9,
+            38.7467
+          ],
+          [
+            "whirlpool_w11254174",
+            9,
+            25.9684
+          ],
+          [
+            "whirlpool_w11254174",
+            20,
+            21.7651
+          ],
+          [
+            "lg_wm8900hba",
+            15,
+            21.4605
+          ],
+          [
+            "lg_wm8000",
+            16,
+            20.4844
+          ],
+          [
+            "whirlpool_w11254174",
+            3,
+            20.0896
+          ],
+          [
+            "lg_wm2077cw",
+            20,
+            19.5899
+          ],
+          [
+            "lg_wm8900hba",
+            14,
+            19.2245
+          ],
+          [
+            "lg_wm2077cw",
+            14,
+            18.7849
+          ],
+          [
+            "whirlpool_w11254174",
+            6,
+            18.6867
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "x12",
+        "type": "text",
+        "verified": false,
+        "question": "My Whirlpool washer is noisy on an uneven floor. What does the manual suggest?",
+        "gold": [
+          [
+            "whirlpool_w11254174",
+            20
+          ]
+        ],
+        "retrieved": [
+          [
+            "lg_wm2077cw",
+            9,
+            17.9228
+          ],
+          [
+            "whirlpool_w11254174",
+            20,
+            15.7842
+          ],
+          [
+            "whirlpool_w11254174",
+            25,
+            14.444
+          ],
+          [
+            "whirlpool_w11254174",
+            4,
+            12.9265
+          ],
+          [
+            "lg_wm2077cw",
+            6,
+            12.3432
+          ],
+          [
+            "lg_wm8900hba",
+            10,
+            12.3078
+          ],
+          [
+            "lg_wm8000",
+            13,
+            12.2568
+          ],
+          [
+            "whirlpool_w11254174",
+            9,
+            12.1141
+          ],
+          [
+            "lg_wm8900hba",
+            14,
+            12.1042
+          ],
+          [
+            "whirlpool_w11254174",
+            7,
+            11.6898
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      {
+        "id": "x13",
+        "type": "text",
+        "verified": false,
+        "question": "How often should the air filters be cleaned on a Daikin FDXS unit?",
+        "gold": [
+          [
+            "daikin_ftxs_fdxs_l",
+            90
+          ]
+        ],
+        "retrieved": [
+          [
+            "daikin_rsd6412007",
+            47,
+            20.9129
+          ],
+          [
+            "daikin_rs6300014",
+            12,
+            13.6431
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            90,
+            12.5987
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            232,
+            12.5176
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            197,
+            12.4796
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            168,
+            12.3732
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            231,
+            12.3509
+          ],
+          [
+            "daikin_ftxs_fdxs_l",
+            196,
+            12.3273
+          ],
+          [
+            "daikin_rxsq_ta",
+            186,
+            11.7857
+          ],
+          [
+            "daikin_skyair_rzq_tb",
+            269,
+            11.6698
+          ]
+        ],
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "ndcg@10": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    ]
+  }
+}
