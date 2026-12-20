@@ -95,6 +95,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=settings.pdf_dir)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # its INFO lines print signed URLs
     headers = {"User-Agent": USER_AGENT}
     with httpx.Client(headers=headers, follow_redirects=True, timeout=180) as client:
         status = download_all(args.manifest, args.out, client)
