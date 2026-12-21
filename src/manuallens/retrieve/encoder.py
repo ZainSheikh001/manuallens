@@ -31,6 +31,27 @@ def query_key(text: str) -> str:
     return hashlib.sha1(text.strip().encode("utf-8")).hexdigest()[:16]
 
 
+def _disable_peft_torchao() -> None:
+    """peft checks for torchao while attaching ColQwen2's LoRA adapter and raises if an old
+    version is importable (Kaggle images ship torchao 0.10; peft needs >= 0.16). We never
+    quantize with torchao, so report it as absent."""
+    try:
+        import peft.import_utils as peft_utils
+    except ImportError:
+        return
+
+    def unavailable() -> bool:
+        return False
+
+    peft_utils.is_torchao_available = unavailable
+    try:
+        import peft.tuners.lora.torchao as lora_torchao
+
+        lora_torchao.is_torchao_available = unavailable
+    except ImportError:
+        pass
+
+
 class ColQwenEncoder:
     """Wraps MultiVectorEncoder. `image_tokens_only` keeps just the image-patch vectors of
     each page (drops the prompt/text-template tokens), which roughly halves the index."""
@@ -45,6 +66,7 @@ class ColQwenEncoder:
         import torch
         from sentence_transformers import MultiVectorEncoder
 
+        _disable_peft_torchao()
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         dtype = torch.float16 if self.device.startswith("cuda") else torch.bfloat16
         self.model_name = model_name
