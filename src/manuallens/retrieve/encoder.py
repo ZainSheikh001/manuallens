@@ -8,6 +8,7 @@ rest of the package (and CI) never needs torch on the import path.
 from __future__ import annotations
 
 import hashlib
+import re
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Protocol
@@ -32,11 +33,26 @@ def query_key(text: str) -> str:
 
 
 def _disable_peft_torchao() -> None:
-    """peft checks for torchao while attaching ColQwen2's LoRA adapter and raises if an old
-    version is importable (Kaggle images ship torchao 0.10; peft needs >= 0.16). We never
-    quantize with torchao, so report it as absent."""
+    """Hide an old torchao from peft. peft checks for torchao while attaching ColQwen2's LoRA
+    adapter and raises if the installed version is below 0.16 (Kaggle images ship 0.10). We
+    never quantize with torchao, so make it look absent: a None entry in sys.modules makes
+    importlib.util.find_spec("torchao") return None."""
+    import importlib.metadata
+    import sys
+
+    try:
+        version = importlib.metadata.version("torchao")
+    except importlib.metadata.PackageNotFoundError:
+        return
+    major_minor = tuple(int(x) for x in re.findall(r"\d+", version)[:2])
+    if major_minor >= (0, 16):
+        return
+    if "torchao" not in sys.modules:
+        sys.modules["torchao"] = None  # type: ignore[assignment]
+    # Belt and braces: also replace peft's check wherever it was imported by name.
     try:
         import peft.import_utils as peft_utils
+        import peft.tuners.lora.torchao as lora_torchao
     except ImportError:
         return
 
@@ -44,12 +60,7 @@ def _disable_peft_torchao() -> None:
         return False
 
     peft_utils.is_torchao_available = unavailable
-    try:
-        import peft.tuners.lora.torchao as lora_torchao
-
-        lora_torchao.is_torchao_available = unavailable
-    except ImportError:
-        pass
+    lora_torchao.is_torchao_available = unavailable
 
 
 class ColQwenEncoder:
