@@ -37,3 +37,24 @@ One entry per phase: what was built, the concepts behind it, the measured result
 Render time 315 s on CPU; 0.71 GB of PNG (224 KB per page). 29 tests pass.
 
 **Interview question.** *Your corpus has a text layer on 98.5% of pages. Why would an OCR/text pipeline still fail on diagram questions?* Because extracted text keeps the labels but loses the layout: "CN11-1 RED" is present, but which component that wire connects to exists only in the drawing's geometry.
+
+## Phase 2 — OCR baseline, and Phase 3 draft gold set (2026-12-21)
+
+**Built.** `baseline/ocr_rag.py` (text layer or Tesseract OCR, token chunks, bge-small embeddings, page = best chunk), `eval/metrics.py` (Recall@k, nDCG, MRR, numeric exact match, bootstrap CIs), `eval/run_eval.py`, 52 draft gold questions, and a BM25 index over the same page text.
+
+**Concepts.**
+- *Max-pooling chunks to pages*: chunks are the embedding unit, pages are the citation unit; a page scores as its best chunk so both systems are ranked on the same thing.
+- *Measure your assumptions*: the first build assumed 1.4 tokens per word. Service-manual text (part numbers, codes) is far denser: 19% of chunks overflowed the 512-token window and were silently truncated. Chunking by the model's own tokenizer fixed it (0 over limit).
+- *Lexical vs dense*: on exact strings (E7, CN40, K10BO-1302WUE-C1) BM25 wins; a small dense model blurs them. RRF fuses ranks without calibrating scores.
+
+**Measured (provisional, 45 unverified answerable questions, 95% bootstrap CIs).**
+
+| System | Recall@5 | Recall@10 | nDCG@10 |
+| --- | --- | --- | --- |
+| OCR dense (bge-small) | 0.422 [0.267, 0.578] | 0.533 | 0.311 |
+| BM25 | 0.667 [0.533, 0.800] | 0.733 | 0.492 |
+| OCR dense + BM25 (RRF) | 0.556 [0.400, 0.689] | 0.756 | 0.516 |
+
+Dense text retrieval is weakest on tables (0.31) and diagrams (0.25), the question types visual retrieval targets. The CIs overlap heavily at n = 45, so no conclusion yet.
+
+**Interview question.** *Why can fusing a weak and a strong retriever with RRF lower Recall@5 but raise Recall@10?* RRF rewards agreement: a page ranked 1st by BM25 but absent from the dense list scores 1/61, while a page ranked 4th by both scores 2/64 and overtakes it. Strong single-system hits get pushed just below the cut-off, while the union of both lists lifts deeper recall.
